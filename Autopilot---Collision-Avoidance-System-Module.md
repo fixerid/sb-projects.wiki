@@ -156,5 +156,7 @@ Sometimes the accuracy can be greatly off due to a number of factors. Most of th
 
 Contact me via Fixerid in game or fixerid on reddit. In game tips appreciated.
 
+This project is intended to be a functional prototype feel free to improve it and/or clean up the code.
+
 
 
