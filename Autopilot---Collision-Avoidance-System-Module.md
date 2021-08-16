@@ -82,7 +82,7 @@ Change the following flight variables in your flight control unit and in your le
 
 # First Flight
 
-Once you have setup the above, operation is simple. Aim at the "aa" progress panel and input your xyz coordinates into the aa, bb, cc fields respectively. Have a cruise function enabled or set your forward lever centering speed to 0. Otherwise the system will only align your ship. Press the "Nav" button. 
+Once you have setup the above, operation is simple. Aim at the "aa" progress panel, press "u", go to the "Data" tab, and input your xyz coordinates into the aa, bb, cc fields respectively. Have a cruise function enabled or set your forward lever centering speed to 0. Otherwise the system will only align your ship. Press the "Nav" button. 
 
 # System Details
 
