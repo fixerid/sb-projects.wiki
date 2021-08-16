@@ -15,7 +15,7 @@ Below is a numbered image of the basic setup:
 6. Control System and Informative Panels
 
 
-I have also included a [blueprint](https://github.com/fixerid/sb-projects/blob/7baf1afe7d626f4ce13e0107224985d59b695c83/NavCas/NavCas.fbe) with the module viewed below.
+I have also included a [blueprint](https://github.com/fixerid/sb-projects/blob/7baf1afe7d626f4ce13e0107224985d59b695c83/NavCas/NavCas.fbe) with the module viewed below. The blueprint has the scripts preloaded on the chips.
 
 ![](https://github.com/fixerid/sb-projects/blob/d16acabccf31205f84220f953bb24848a9c47460/NavCas/images/NAVCAS-module01.PNG)
 
