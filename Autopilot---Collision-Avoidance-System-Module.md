@@ -11,7 +11,8 @@ Below is a numbered image of the basic setup:
 2. 3 ISAN Mono Yolol Advanced Chip setups with associated progress panels to share respective xyz coordinates
 3. Autopilot Yolol Advanced Chip setup
 4. Collision Avoidance System Basic or Advanced Chip Setup
-5. Control System and Informative Panels
+5. Range Finder setup
+6. Control System and Informative Panels
 
 
 I have also included a [blueprint](https://github.com/fixerid/sb-projects/blob/7baf1afe7d626f4ce13e0107224985d59b695c83/NavCas/NavCas.fbe) with the module viewed below.
@@ -20,7 +21,7 @@ I have also included a [blueprint](https://github.com/fixerid/sb-projects/blob/7
 
 # Setup
 
-The easiest way would be to import this [blueprint](https://github.com/fixerid/sb-projects/blob/7baf1afe7d626f4ce13e0107224985d59b695c83/NavCas/NavCas.fbe) then either create a module to add to your own designs or buy spaceship and then pilot your current ship to the ship designer workspace and modify manually.
+The easiest way would be to import this [blueprint](https://github.com/fixerid/sb-projects/blob/7baf1afe7d626f4ce13e0107224985d59b695c83/NavCas/NavCas.fbe) then either create a module to add to your own designs or "buy current ship" from the ship designer menu and then pilot your current ship to the ship designer workspace and modify manually.
 
 ## Navigation Receivers and ISAN modification
 
@@ -51,11 +52,11 @@ Bottom receiver:
 
 ## Autopilot and Collision Avoidance Yolol Scripts
 
-Enter the [autopilot](https://github.com/fixerid/sb-projects/blob/8e0dbdb0bad71b32d41e2e1ab94865bda8f05640/NavCas/yolol_nav)and [collision avoidance](https://github.com/fixerid/sb-projects/blob/8e0dbdb0bad71b32d41e2e1ab94865bda8f05640/NavCas/yolol_cas) script into their respective yolol chips.
+Enter the [autopilot](https://github.com/fixerid/sb-projects/blob/8e0dbdb0bad71b32d41e2e1ab94865bda8f05640/NavCas/yolol_nav) and [collision avoidance](https://github.com/fixerid/sb-projects/blob/8e0dbdb0bad71b32d41e2e1ab94865bda8f05640/NavCas/yolol_cas) script into their respective yolol chips.
 
 ## Rangefinders
 
-Setup rangefinders and associated hardpoints as below enumerated each one (rf1,rfd1, rf2,rfd2...). You may need to adjust the script to add more rangefinders depending on your ship size.
+Setup rangefinders and associated hardpoints as below enumerated each one (rf1,rfd1, rf2,rfd2...). You may need to adjust the script to add more rangefinders depending on your ship size as it only allows for up to 5.
 
 ![](https://github.com/fixerid/sb-projects/blob/db62d0bdc68181494ae35a06281cfabbc9512f82/NavCas/images/NAVCAS-module10.PNG)
 
@@ -66,6 +67,7 @@ Setup rangefinders and associated hardpoints as below enumerated each one (rf1,r
 * progress bar "aa" for target coordinates
 * hybrid button "nav" for autopilot
 * hybrid button "cas" for collision avoidance system
+* hybrid button "cruise" for cruise control (recommended or manually set fwd levercenteringspeed to 0)
 
 ![](https://github.com/fixerid/sb-projects/blob/7208cbee40a52bb79e6813b868bfd859bc571bba/NavCas/images/NAVCAS-module09.PNG)
 ![](https://github.com/fixerid/sb-projects/blob/0a28d75f215f6c42cee16d1286ff6ce297e7b88e/NavCas/images/NAVCAS-module11.PNG)
@@ -80,7 +82,7 @@ Change the following flight variables in your flight control unit and in your le
 
 # First Flight
 
-Once you have setup the above operation is simple. Aim at the "aa" progress panel and input your xyz coordinates into the aa, bb, cc fields respectively. Have a cruise function enabled or set your forward lever centering speed to 0. Otherwise the system will only align your ship. Press the "Nav" button. 
+Once you have setup the above, operation is simple. Aim at the "aa" progress panel and input your xyz coordinates into the aa, bb, cc fields respectively. Have a cruise function enabled or set your forward lever centering speed to 0. Otherwise the system will only align your ship. Press the "Nav" button. 
 
 # System Details
 
@@ -101,7 +103,7 @@ Broken down into steps:
 
 9. Pitch and Yaw until orientated within threshold to destination
 10. Full send
-11. Calculate variance with expected distance to destination and calculated during journey if past threshold stop and re-orientate
+11. Calculate variance with expected distance to destination during journey if past threshold stop and re-orientate
 
 # Troubleshooting
 
@@ -115,38 +117,44 @@ Make sure you have the text panel "dd" placed, this is the debug panel. The line
 6. r (threshold +/- that pj/px have to get within 0 to accelerate)
 7. g (if 1 pj and px have aligned and ship will accelerate)
 
-* The ship only pitches or yaws and never takes off.
+### The ship only pitches or yaws and never takes off.
 Check if pj and px are both +/- r (default is 25) at any point. If not then the ship keeps over shooting the preferred orientation.
-1. `Increase r on line 13" 
+1. `Increase r on line 13`
 2. `If pj doesn't get within threshold decrease pch both times on line 15`
 3. `If px doesn't get within threshold decrease yaw both times on line 16`
+
 Alternatively you may need to increase pch or yaw if it does not pitch or yaw enough. 
 
-* The ship keeps stopping frequently to re-orientate.
+### The ship keeps stopping frequently to re-orientate.
 Do the opposite of the question just previous to get a more precise orientation. But if overshooting is an issue then you will need to change the re-orientation threshold.
+
 `On line 5 increase 1.05 or 5000`
+
 This line states that the threshold is 5% plus 5000 meters.
 
-* The ship orientates to the destination but doesn't take off. 
+### The ship orientates to the destination but doesn't take off. 
 First check if the cruise function is on or if when you manually accelerate it doesn't stop.
 
-* The buttons won't stay pressed.
+### The buttons won't stay pressed.
 Check that the button style is set to 1.
 
-* The ship isn't perfectly aligned with the transponder's destination.
+### The ship isn't perfectly aligned with the transponder's destination.
 This is one of the limitations of our current methods of getting positional data with ISAN. Don't worry that's why there is a re-orientation feature that is programmed to get you within 5000 meters. 
+
 `On line 5 you can decrease this to get closer to the destination`
 
-* The ship is completely off with the destination.
+### The ship is completely off with the destination.
 Sometimes the accuracy can be greatly off due to a number of factors. Most of the time the system takes a few cycles of pitching and yawing to get accurate vectors. If it is still off there may be an issue with your ISAN configuration or there are certain coordinates in my testing that were off. This was a very infrequent occurrence which usually self corrected before take off.
+
 `You can fly and try again at another coordinates or if the system accelerates the ship it will correct itself once the threshold has been met.`
+
 `However if your destination is far away the 5% + 5000m can be substantial before it corrects`
 
-* Also remember this system is bound to the limitations of ISAN, so further than 900-1000km from origin will cause it to become faulty.
+### Also remember this system is bound to the limitations of ISAN, so further than 900-1000km from origin will cause it to become faulty.
 
 # Support
 
-Contact me via Fixerid in game or fixerid on reddit
+Contact me via Fixerid in game or fixerid on reddit. In game tips appreciated.
 
 
 
