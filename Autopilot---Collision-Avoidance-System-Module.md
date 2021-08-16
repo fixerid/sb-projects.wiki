@@ -13,13 +13,6 @@ Below is a numbered image of the basic setup:
 4. Collision Avoidance System Basic or Advanced Chip Setup
 5. Control System and Informative Panels
 
-Control System includes:
-* text panel "_" for ISAN
-* text panel "dd" for autopilot debugging (optional)
-* progress bar "aa" for target coordinates
-* hybrid button "nav" for autopilot
-* hybrid button "cas" for collision avoidance system
-
 
 I have also included a [blueprint](https://github.com/fixerid/sb-projects/blob/7baf1afe7d626f4ce13e0107224985d59b695c83/NavCas/NavCas.fbe) with the module viewed below.
 
@@ -40,6 +33,93 @@ Set the front receiver, ISAN code, and progress panel as below:
 ![](https://github.com/fixerid/sb-projects/blob/280d8f49848a7327f988dd99cf7a4b6c18d9f6f6/NavCas/images/NAVCAS-module03.PNG)
 ![](https://github.com/fixerid/sb-projects/blob/280d8f49848a7327f988dd99cf7a4b6c18d9f6f6/NavCas/images/NAVCAS-module04.PNG)
 
+[Yolol ISAN code for front receiver](https://github.com/fixerid/sb-projects/blob/79a574500de51b471f23cb1eb5da1fe000aaa5b4/NavCas/yolol_ISAN_front)
+
+Back receiver:
+
+![](https://github.com/fixerid/sb-projects/blob/791eb7f499e1a1a13329baaa2e9a659cf4788a21/NavCas/images/NAVCAS-module05.PNG)
+![](https://github.com/fixerid/sb-projects/blob/791eb7f499e1a1a13329baaa2e9a659cf4788a21/NavCas/images/NAVCAS-module06.PNG)
+
+[Yolol ISAN code for back receiver](https://github.com/fixerid/sb-projects/blob/791eb7f499e1a1a13329baaa2e9a659cf4788a21/NavCas/yolol_ISAN_back)
+
+Bottom receiver:
+
+![](https://github.com/fixerid/sb-projects/blob/791eb7f499e1a1a13329baaa2e9a659cf4788a21/NavCas/images/NAVCAS-module07.PNG)
+![](https://github.com/fixerid/sb-projects/blob/791eb7f499e1a1a13329baaa2e9a659cf4788a21/NavCas/images/NAVCAS-module08.PNG)
+
+[Yolol ISAN code for bottom receiver](https://github.com/fixerid/sb-projects/blob/791eb7f499e1a1a13329baaa2e9a659cf4788a21/NavCas/yolol_ISAN_below)
+
+## Autopilot and Collision Avoidance Yolol Scripts
+
+Enter the [autopilot](https://github.com/fixerid/sb-projects/blob/8e0dbdb0bad71b32d41e2e1ab94865bda8f05640/NavCas/yolol_nav)and [collision avoidance](https://github.com/fixerid/sb-projects/blob/8e0dbdb0bad71b32d41e2e1ab94865bda8f05640/NavCas/yolol_cas) script into their respective yolol chips.
+
+## Rangefinders
+
+Setup rangefinders and associated hardpoints as below enumerated each one (rf1,rfd1, rf2,rfd2...). You may need to adjust the script to add more rangefinders depending on your ship size.
+
+![](https://github.com/fixerid/sb-projects/blob/db62d0bdc68181494ae35a06281cfabbc9512f82/NavCas/images/NAVCAS-module10.PNG)
+
+## Button and Panel Setup
+
+* text panel "_" for ISAN
+* text panel "dd" for autopilot debugging (optional)
+* progress bar "aa" for target coordinates
+* hybrid button "nav" for autopilot
+* hybrid button "cas" for collision avoidance system
+
+![](https://github.com/fixerid/sb-projects/blob/7208cbee40a52bb79e6813b868bfd859bc571bba/NavCas/images/NAVCAS-module09.PNG)
+![](https://github.com/fixerid/sb-projects/blob/0a28d75f215f6c42cee16d1286ff6ce297e7b88e/NavCas/images/NAVCAS-module11.PNG)
+
+## Flight Variables
+
+Change the following flight variables in your flight control unit and in your levers. Don't forget to update your hotkeys using "v" while in the pilot's seat.
+
+* FCUForward = fwd
+* FCURotationalYaw = yaw
+* FCURotationalPitch = pch
+
+# First Flight
+
+Once you have setup the above operation is simple. Aim at the "aa" progress panel and input your xyz coordinates into the aa, bb, cc fields respectively. Have a cruise function enabled or set your forward lever centering speed to 0. Otherwise the system will only align your ship. Press the "Nav" button. 
+
+# System Details
+
+Once the navigation system is enabled, it will automatically turn on the collision avoidance system and start aligning with the target destination. Once aligned it with proceed at full throttle unless the collision avoidance system detects and obstacle and the ship with pitch down until the rangefinders no longer detect.
+
+The mechanics of the system relies on the 3 navigation receivers to determine ship orientation relative to the target destination and then tries to orientate the ship with the destination. Then if the distance to target at any point during the journey exceeds the projected journey length by a certain threshold the system will stop the ship to re-orientate before continuing. This is because ISAN system is great for determining accurate positional information while stationary but exceedingly becomes less reliable when in motion. Per their [documentation](https://isan.to/isan.pdf) Mono mode while stationary provides the best accuracy to within 1 meter.
+
+Broken down into steps:
+
+1. Distance to target calculated from rear receiver
+2. Distance from rear to front receiver calculated (ship length)
+3. Calculate ship length along a line from rear receiver to target destination (give xyz where front receiver should orientate)
+4. Calculate vectors for front receiver to targeted orientation and from rear receiver to bottom receiver
+5. Calculate dot product of prior two vectors which determine vertical or pitch orientation
+6. Calculate vector from rear receiver to front receiver
+7. Calculate cross product of the two ship vectors to determine a horizontal vector
+8. Calculate dot product of the ship's horizontal vector and the target vector to determine horizontal or yaw orientation
+
+9. Pitch and Yaw until orientated within threshold to destination
+10. Full send
+11. Calculate variance with expected distance to destination and calculated during journey if past threshold stop and re-orientate
+
+# Troubleshooting
+
+Make sure you have the text panel "dd" placed, this is the debug panel. The lines are as follows:
+
+1. Optimal distance to destination (calculated from start)
+2. Calculated distance to destination
+3. velocity (approx m/3s)
+4. pj (vertical alignment/dot product, goes to 0 when vertically aligned)
+5. px (horizontal alignment/dot product, goes to 0 when horizontally aligned)
+6. r (threshold +/- that pj/px have to get within 0 to accelerate)
+7. g (if 1 pj and px have aligned and ship will accelerate)
+
+* The ship only pitches or yaws and never takes off.
+Check if pj and px are both +/- r (default is 25) at any point. 
+
+* The ship orientates to the destination but doesn't take off. 
+First check if the cruise function is on or if when you manually accelerate it doesn't stop.
 
 
 
