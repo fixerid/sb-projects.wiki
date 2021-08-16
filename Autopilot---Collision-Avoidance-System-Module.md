@@ -150,7 +150,7 @@ Sometimes the accuracy can be greatly off due to a number of factors. Most of th
 
 `However if your destination is far away the 5% + 5000m can be substantial before it corrects`
 
-### Also remember this system is bound to the limitations of ISAN, so further than 900-1000km from origin will cause it to become faulty.
+### Also remember this system is bound to the limitations of ISAN, so further than 900-1000km from origin will cause it to become faulty. Also in test mode the z and y coordinates will be reversed.
 
 # Support
 
