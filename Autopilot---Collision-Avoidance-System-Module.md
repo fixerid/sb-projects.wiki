@@ -56,9 +56,9 @@ Enter the [autopilot](https://github.com/fixerid/sb-projects/blob/8e0dbdb0bad71b
 
 ## Rangefinders
 
-Setup rangefinders and associated hardpoints as below enumerated each one (rf1,rfd1, rf2,rfd2...). You may need to adjust the script to add more rangefinders depending on your ship size as it only allows for up to 5.
+Setup rangefinders and associated hardpoints as below.
 
-![](https://github.com/fixerid/sb-projects/blob/db62d0bdc68181494ae35a06281cfabbc9512f82/NavCas/images/NAVCAS-module10.PNG)
+![](https://github.com/fixerid/sb-projects/blob/1c4d6c16cc2d1a723a0c8614ec96862ba2fbd520/NavCas/images/NAVCAS-module10.PNG)
 
 ## Button and Panel Setup
 
