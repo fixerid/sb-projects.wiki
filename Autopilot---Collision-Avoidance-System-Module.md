@@ -117,20 +117,29 @@ Make sure you have the text panel "dd" placed, this is the debug panel. The line
 6. r (threshold +/- that pj/px have to get within 0 to accelerate)
 7. g (if 1 pj and px have aligned and ship will accelerate)
 
+Additionally, on the autopilot nav script the variable on line 2 are as follows:
+
+* r: vector alignment threshold (n)
+* pt: pitch adjustment (1-100) recommend <10 otherwise too large movements make the vectors inaccurate and will need larger threshold
+* yt: yaw adjustment (1-100) same as above
+* ep: percentage increase to expected distance as a threshold before stopping to correct course (>1.%%)
+* ed: flat distance increase for threshold before correcting (# in meters)
+* et: distance to target to stop autopilot
+
 ### Why does my ship only pitch or yaw and never takes off?
 Check if pj and px are both +/- r (default is 25) at any point. If not then the ship keeps over shooting the preferred orientation.
-1. `Increase r on line 13`
-2. `If pj doesn't get within threshold decrease pch both times on line 15`
-3. `If px doesn't get within threshold decrease yaw both times on line 16`
+1. `Increase r on line 2`
+2. `If pj doesn't get within threshold decrease pt on line 2`
+3. `If px doesn't get within threshold decrease yt on line 2`
 
-Alternatively you may need to increase pch or yaw if it does not pitch or yaw enough. 
+Alternatively you may need to increase pt or ytif it does not pitch or yaw enough. 
 
 ### Why does my ship keep stopping frequently to re-orientate?
 Do the opposite of the question just previous to get a more precise orientation. But if overshooting is an issue then you will need to change the re-orientation threshold.
 
-`On line 5 increase 1.05 or 5000`
+`On line 2 increase ep or ed`
 
-This line states that the threshold is 5% plus 5000 meters.
+This line states that the threshold is 5% (as 1.05) plus 5000 meters by default.
 
 ### Why does my ship orientate to the destination but never takes off? 
 First check if the cruise function is on or if when you manually accelerate it doesn't stop.
@@ -141,7 +150,7 @@ Check that the button style is set to 1.
 ### How come my ship isn't perfectly aligned with the transponder's destination?
 This is one of the limitations of our current methods of getting positional data with ISAN. Don't worry that's why there is a re-orientation feature that is programmed to get you within 5000 meters. 
 
-`On line 5 you can decrease this to get closer to the destination`
+`On line 2 you can decrease et to get closer to the destination`
 
 ### Why is my ship completely off with the destination?
 Sometimes the accuracy can be greatly off due to a number of factors. Most of the time the system takes a few cycles of pitching and yawing to get accurate vectors. If it is still off there may be an issue with your ISAN configuration or there are certain coordinates in my testing that were off. This was a very infrequent occurrence which usually self corrected before take off.
@@ -149,6 +158,8 @@ Sometimes the accuracy can be greatly off due to a number of factors. Most of th
 `You can fly and try again at another coordinates or if the system accelerates the ship it will correct itself once the threshold has been met.`
 
 `However if your destination is far away the 5% + 5000m can be substantial before it corrects`
+
+`Otherwise if you did not use the blueprint to import the module and did it with manual copy pasting, I would recommend using the blueprint. There's less chance of transcription and setup errors that way.`
 
 ### Why do you use progress panels for variables, can I use a memory chip instead?
 Yes. I originally wanted to keep the tech requirements as low as possible for accessibility and in case there is a tech tree reset at some point.
