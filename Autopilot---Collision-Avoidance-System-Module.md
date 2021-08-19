@@ -15,13 +15,13 @@ Below is a numbered image of the basic setup:
 6. Control System and Informative Panels
 
 
-I have also included a [blueprint](NavCas/NavCas.fbe) with the module viewed below. The blueprint has the scripts preloaded on the chips.
+I have also included a [blueprint](https://github.com/fixerid/sb-projects/blob/d1e188e998269335cbec5b285c550adc4851e1c2/NavCas/NavCas.fbe) with the module viewed below. The blueprint has the scripts preloaded on the chips.
 
 ![](https://github.com/fixerid/sb-projects/blob/d16acabccf31205f84220f953bb24848a9c47460/NavCas/images/NAVCAS-module01.PNG)
 
 # Setup
 
-The easiest way would be to import this [blueprint](https://github.com/fixerid/sb-projects/blob/7baf1afe7d626f4ce13e0107224985d59b695c83/NavCas/NavCas.fbe) then either create a module to add to your own designs or "buy current ship" from the ship designer menu and then pilot your current ship to the ship designer workspace and modify manually.
+The easiest way would be to import this [blueprint](https://github.com/fixerid/sb-projects/blob/d1e188e998269335cbec5b285c550adc4851e1c2/NavCas/NavCas.fbe) then either create a module to add to your own designs or "buy current ship" from the ship designer menu and then pilot your current ship to the ship designer workspace and modify manually.
 
 ## Navigation Receivers and ISAN modification
 
@@ -52,7 +52,7 @@ Bottom receiver:
 
 ## Autopilot and Collision Avoidance Yolol Scripts
 
-Enter the [autopilot](https://github.com/fixerid/sb-projects/blob/8e0dbdb0bad71b32d41e2e1ab94865bda8f05640/NavCas/yolol_nav) and [collision avoidance](https://github.com/fixerid/sb-projects/blob/8e0dbdb0bad71b32d41e2e1ab94865bda8f05640/NavCas/yolol_cas) script into their respective yolol chips.
+Enter the [autopilot](https://github.com/fixerid/sb-projects/blob/d1e188e998269335cbec5b285c550adc4851e1c2/NavCas/yolol_nav) and [collision avoidance](https://github.com/fixerid/sb-projects/blob/d1e188e998269335cbec5b285c550adc4851e1c2/NavCas/yolol_cas) script into their respective yolol chips.
 
 ## Rangefinders
 
