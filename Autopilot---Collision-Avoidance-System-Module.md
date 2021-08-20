@@ -127,7 +127,7 @@ Additionally, on the autopilot nav script the variable on line 2 are as follows:
 * et: distance to target to stop autopilot
 
 ### Why does my ship only pitch or yaw and never takes off?
-Check if pj and px are both +/- r (default is 25) at any point. If not then the ship keeps over shooting the preferred orientation.
+Check if pj and px are both +/- r (default is 40) at any point. If not then the ship keeps over shooting the preferred orientation.
 1. `Increase r on line 2`
 2. `If pj doesn't get within threshold decrease pt on line 2`
 3. `If px doesn't get within threshold decrease yt on line 2`
