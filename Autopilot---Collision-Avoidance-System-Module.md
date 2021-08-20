@@ -109,6 +109,8 @@ Broken down into steps:
 
 Make sure you have the text panel "dd" placed, this is the debug panel. The lines are as follows:
 
+## Debug Panel
+
 1. Optimal distance to destination (calculated from start)
 2. Calculated distance to destination
 3. velocity (approx m/3s)
@@ -117,7 +119,9 @@ Make sure you have the text panel "dd" placed, this is the debug panel. The line
 6. r (threshold +/- that pj/px have to get within 0 to accelerate)
 7. g (if 1 pj and px have aligned and ship will accelerate)
 
-Additionally, on the autopilot nav script the variable on line 2 are as follows:
+## Script Settings
+
+Additionally, on the autopilot nav script the variable on `line 2` are as follows:
 
 * r: vector alignment threshold (n)
 * pt: pitch adjustment (1-100) recommend <10 otherwise too large movements make the vectors inaccurate and will need larger threshold
@@ -125,6 +129,8 @@ Additionally, on the autopilot nav script the variable on line 2 are as follows:
 * ep: percentage increase to expected distance as a threshold before stopping to correct course (>1.%%)
 * ed: flat distance increase for threshold before correcting (# in meters)
 * et: distance to target to stop autopilot
+
+## Frequently Asked Questions
 
 ### Why does my ship only pitch or yaw and never takes off?
 Check if pj and px are both +/- r (default is 40) at any point. If not then the ship keeps over shooting the preferred orientation.
