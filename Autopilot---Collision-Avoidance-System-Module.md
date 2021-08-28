@@ -15,13 +15,13 @@ Below is a numbered image of the basic setup:
 6. Control System and Informative Panels
 
 
-I have also included a [blueprint](https://github.com/fixerid/sb-projects/blob/d1e188e998269335cbec5b285c550adc4851e1c2/NavCas/NavCas.fbe) with the module viewed below. The blueprint has the scripts preloaded on the chips.
+I have also included a [blueprint](https://github.com/fixerid/sb-projects/blob/1d99fe05cd0b5c4e0c98ad765c31bdf27f43a90f/NavCas/yolol_nav) with the module viewed below. The blueprint has the scripts preloaded on the chips. There is also a blueprint for a [prototype shuttle](https://github.com/fixerid/sb-projects/blob/b2401381b4c1949761429bcc0be2fb89659abc91/NavCas/NavCas_shuttle.fbe) as a functional demo. Please also check the repository for the most updated versions.
 
 ![](https://github.com/fixerid/sb-projects/blob/d16acabccf31205f84220f953bb24848a9c47460/NavCas/images/NAVCAS-module01.PNG)
 
 # Setup
 
-The easiest way would be to import this [blueprint](https://github.com/fixerid/sb-projects/blob/d1e188e998269335cbec5b285c550adc4851e1c2/NavCas/NavCas.fbe) then either create a module to add to your own designs or "buy current ship" from the ship designer menu and then pilot your current ship to the ship designer workspace and modify manually.
+The easiest way would be to import this [blueprint](https://github.com/fixerid/sb-projects/blob/1d99fe05cd0b5c4e0c98ad765c31bdf27f43a90f/NavCas/yolol_nav) then either create a module to add to your own designs or "buy current ship" from the ship designer menu and then pilot your current ship to the ship designer workspace and modify manually.
 
 ## Navigation Receivers and ISAN modification
 
@@ -32,7 +32,9 @@ The three navigation receivers must be in a single plane from the front to back 
 Set the front receiver, ISAN code, and progress panel as below:
 
 ![](https://github.com/fixerid/sb-projects/blob/280d8f49848a7327f988dd99cf7a4b6c18d9f6f6/NavCas/images/NAVCAS-module03.PNG)
-![](https://github.com/fixerid/sb-projects/blob/280d8f49848a7327f988dd99cf7a4b6c18d9f6f6/NavCas/images/NAVCAS-module04.PNG)
+![](https://github.com/fixerid/sb-projects/blob/5a88909cf60a24f7843447e087fb9d0c53df8f01/NavCas/images/NAVCAS-module04.PNG)
+
+Note: the "c" field is used for autopilot and collision avoidance communication.
 
 [Yolol ISAN code for front receiver](https://github.com/fixerid/sb-projects/blob/79a574500de51b471f23cb1eb5da1fe000aaa5b4/NavCas/yolol_ISAN_front)
 
@@ -52,7 +54,7 @@ Bottom receiver:
 
 ## Autopilot and Collision Avoidance Yolol Scripts
 
-Enter the [autopilot](https://github.com/fixerid/sb-projects/blob/d1e188e998269335cbec5b285c550adc4851e1c2/NavCas/yolol_nav) and [collision avoidance](https://github.com/fixerid/sb-projects/blob/d1e188e998269335cbec5b285c550adc4851e1c2/NavCas/yolol_cas) script into their respective yolol chips.
+Enter the [autopilot](https://github.com/fixerid/sb-projects/blob/1d99fe05cd0b5c4e0c98ad765c31bdf27f43a90f/NavCas/yolol_nav) and [collision avoidance](https://github.com/fixerid/sb-projects/blob/1d99fe05cd0b5c4e0c98ad765c31bdf27f43a90f/NavCas/yolol_cas) script into their respective yolol chips.
 
 ## Rangefinders
 
