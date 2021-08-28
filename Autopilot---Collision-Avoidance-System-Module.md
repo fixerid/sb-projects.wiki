@@ -15,7 +15,7 @@ Below is a numbered image of the basic setup:
 6. Control System and Informative Panels
 
 
-I have also included a [blueprint](https://github.com/fixerid/sb-projects/blob/1d99fe05cd0b5c4e0c98ad765c31bdf27f43a90f/NavCas/yolol_nav) with the module viewed below. The blueprint has the scripts preloaded on the chips. There is also a blueprint for a [prototype shuttle](https://github.com/fixerid/sb-projects/blob/b2401381b4c1949761429bcc0be2fb89659abc91/NavCas/NavCas_shuttle.fbe) as a functional demo. Please also check the repository for the most updated versions.
+I have also included a [blueprint](https://github.com/fixerid/sb-projects/blob/1d99fe05cd0b5c4e0c98ad765c31bdf27f43a90f/NavCas/yolol_nav) with the module viewed below. The blueprint has the scripts preloaded on the chips. There is also a blueprint for a [prototype shuttle](https://github.com/fixerid/sb-projects/blob/f9720c7429c171e2fbfc0fdb9e7e18240cea7699/NavCas/NavCas_shuttle.fbe) as a functional demo. Please also check the repository for the most updated versions.
 
 ![](https://github.com/fixerid/sb-projects/blob/d16acabccf31205f84220f953bb24848a9c47460/NavCas/images/NAVCAS-module01.PNG)
 
