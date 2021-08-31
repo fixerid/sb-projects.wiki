@@ -2,7 +2,7 @@ As a disclaimer I am an amateur coder at best and this is just my attempt at doc
 
 # Concept
 
-This module uses [ISAN](https://github.com/Collective-SB/ISAN)'s coordinate system to determine ship vectors in relation to a target vector determined by target coordinates.
+The Navigation Autopilot Collision Avoidance System (NavCas) uses [ISAN](https://github.com/Collective-SB/ISAN)'s coordinate system to determine ship vectors in relation to a target vector determined by target coordinates.
 
 # Design and Requirements
 
