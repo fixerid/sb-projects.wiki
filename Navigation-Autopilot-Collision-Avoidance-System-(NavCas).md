@@ -174,6 +174,12 @@ Sometimes the accuracy can be greatly off due to a number of factors. Most of th
 ### Why do you use progress panels for variables, can I use a memory chip instead?
 Yes. I originally wanted to keep the tech requirements as low as possible for accessibility and in case there is a tech tree reset at some point.
 
+### I followed every instruction above and went through every troubleshooting advice and still can't get the system to work!
+
+#1 and #2 errors are copy/paste and missed cable connections. Using the blueprint avoids copy/paste errors with the yolol codes and custom field names. But you may still check the field names if working in the ship designer as it is very easy to accidentally add extra characters while trying to change the camera view. 
+
+A quick tip for checking cable connection errors is to look to the xa, xj, xk progress panels that store the coordinates for the navigation receivers. Put the ship in motion with cruise control on then press "u" and check the values of each panel, all should be updating about every second. If they are not then there is a connection issue between the specific progress panel, the related navigation receiver, and/or the yolol chipset. I would recommend checking the cabling, the name fields, and possibly the yolol code in case an extra character snuck in during setup.
+
 ### Also remember this system is bound to the limitations of ISAN, so further than 900-1000km from origin will cause it to become faulty. Also in test mode the z and y coordinates will be reversed.
 
 # Support
