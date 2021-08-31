@@ -2,7 +2,7 @@ As a disclaimer I am an amateur coder at best and this is just my attempt at doc
 
 # Concept
 
-The Navigation Autopilot Collision Avoidance System (NavCas) uses [ISAN](https://github.com/Collective-SB/ISAN)'s coordinate system to determine ship vectors in relation to a target vector determined by target coordinates.
+The Navigation Autopilot Collision Avoidance System (NavCas) uses [ISAN](https://github.com/Collective-SB/ISAN)'s coordinate system to determine ship vectors in relation to a target vector determined by target coordinates. Following proper setup the system will guide a ship to a set of coordinates determined by the user with maneuvering protocols in place to avoid asteroid collisions.
 
 # Design and Requirements
 
