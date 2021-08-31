@@ -17,7 +17,9 @@ Below is a numbered image of the basic setup:
 
 I have also included a [blueprint](https://github.com/fixerid/sb-projects/blob/1d99fe05cd0b5c4e0c98ad765c31bdf27f43a90f/NavCas/yolol_nav) with the module viewed below. The blueprint has the scripts preloaded on the chips. 
 
-There is also a blueprint for a [demo shuttle](https://github.com/fixerid/sb-projects/blob/6684da67b69c1a3de4133f455945f0042544665b/NavCas/NavCas_shuttle.fbe) as a functional demo. Keep in mind the accuracy of the shuttle will be pretty low due to the way the vectors are calculated, larger ships will fair better. But it should give you a good idea of how the system works. Please also check the repository for the most updated versions. If you copy the yolol chips from this blueprint note that the default values have been customized for a small ship and the pitch is asymmetrical with line 16 on the autopilot yolol script customized to account for that (:pch=-pt **_/5_**).
+There is also a blueprint for a [demo shuttle](https://github.com/fixerid/sb-projects/blob/6684da67b69c1a3de4133f455945f0042544665b/NavCas/NavCas_shuttle.fbe) as a functional demo. Keep in mind the accuracy of the shuttle will be pretty low due to the way the vectors are calculated, larger ships will fair better. But it should give you a good idea of how the system works. 
+
+Please also check the repository for the most updated versions. If you copy the yolol chips from this blueprint note that the default values have been customized for a small ship and the pitch is asymmetrical with line 16 on the autopilot yolol script customized to account for that (:pch=-pt **_/5_**).
 
 ![](https://github.com/fixerid/sb-projects/blob/d16acabccf31205f84220f953bb24848a9c47460/NavCas/images/NAVCAS-module01.PNG)
 
