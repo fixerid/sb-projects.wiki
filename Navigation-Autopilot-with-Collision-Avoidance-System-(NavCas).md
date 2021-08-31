@@ -15,7 +15,7 @@ Below is a numbered image of the basic setup:
 6. Control System and Informative Panels
 
 
-I have also included a [blueprint](https://github.com/fixerid/sb-projects/blob/1d99fe05cd0b5c4e0c98ad765c31bdf27f43a90f/NavCas/yolol_nav) with the module viewed below. The blueprint has the scripts preloaded on the chips. 
+I have also included a [blueprint](https://github.com/fixerid/sb-projects/blob/6684da67b69c1a3de4133f455945f0042544665b/NavCas/yolol_nav) with the module viewed below. The blueprint has the scripts preloaded on the chips. 
 
 There is also a blueprint for a [demo shuttle](https://github.com/fixerid/sb-projects/blob/6684da67b69c1a3de4133f455945f0042544665b/NavCas/NavCas_shuttle.fbe) as a functional demo. Keep in mind the accuracy of the shuttle will be pretty low due to the way the vectors are calculated, larger ships will fair better. But it should give you a good idea of how the system works. 
 
@@ -25,7 +25,7 @@ Please also check the repository for the most updated versions. If you copy the 
 
 # Setup
 
-The easiest way would be to import this [blueprint](https://github.com/fixerid/sb-projects/blob/1d99fe05cd0b5c4e0c98ad765c31bdf27f43a90f/NavCas/yolol_nav) then either create a module to add to your own designs or "buy current ship" from the ship designer menu and then pilot your current ship to the ship designer workspace and modify manually.
+The easiest way would be to import this [blueprint](https://github.com/fixerid/sb-projects/blob/6684da67b69c1a3de4133f455945f0042544665b/NavCas/yolol_nav) then either create a module to add to your own designs or "buy current ship" from the ship designer menu and then pilot your current ship to the ship designer workspace and modify manually.
 
 ## Navigation Receivers and ISAN modification
 
@@ -58,7 +58,7 @@ Bottom receiver:
 
 ## Autopilot and Collision Avoidance Yolol Scripts
 
-Enter the [autopilot](https://github.com/fixerid/sb-projects/blob/1d99fe05cd0b5c4e0c98ad765c31bdf27f43a90f/NavCas/yolol_nav) and [collision avoidance](https://github.com/fixerid/sb-projects/blob/1d99fe05cd0b5c4e0c98ad765c31bdf27f43a90f/NavCas/yolol_cas) script into their respective yolol chips.
+Enter the [autopilot](https://github.com/fixerid/sb-projects/blob/6684da67b69c1a3de4133f455945f0042544665b/NavCas/yolol_nav) and [collision avoidance](https://github.com/fixerid/sb-projects/blob/1d99fe05cd0b5c4e0c98ad765c31bdf27f43a90f/NavCas/yolol_cas) script into their respective yolol chips.
 
 ## Rangefinders
 
