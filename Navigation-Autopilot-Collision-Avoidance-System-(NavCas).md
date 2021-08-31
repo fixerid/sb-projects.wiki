@@ -174,7 +174,7 @@ Sometimes the accuracy can be greatly off due to a number of factors. Most of th
 ### Why do you use progress panels for variables, can I use a memory chip instead?
 Yes. I originally wanted to keep the tech requirements as low as possible for accessibility and in case there is a tech tree reset at some point.
 
-### I followed every instruction above and went through every troubleshooting advice and still can't get the system to work!
+### I followed every instruction above and went through every troubleshooting question and still can't get the system to work!
 
 #1 and #2 errors are copy/paste and missed cable connections. Using the blueprint avoids copy/paste errors with the yolol codes and custom field names. But you may still check the field names if working in the ship designer as it is very easy to accidentally add extra characters while trying to change the camera view. 
 
