@@ -15,56 +15,56 @@ Below is a numbered image of the basic setup:
 6. Control System and Informative Panels
 
 
-I have also included a [blueprint](https://github.com/fixerid/sb-projects/blob/6684da67b69c1a3de4133f455945f0042544665b/NavCas/yolol_nav) with the module viewed below. The blueprint has the scripts preloaded on the chips. 
+I have also included a [blueprint](https://github.com/fixerid/sb-projects/blob/main/NavCas/NavCas.fbe) with the module viewed below. The blueprint has the scripts preloaded on the chips. 
 
-There is also a blueprint for a [demo shuttle](https://github.com/fixerid/sb-projects/blob/6684da67b69c1a3de4133f455945f0042544665b/NavCas/NavCas_shuttle.fbe) as a functional demo. Keep in mind the accuracy of the shuttle will be pretty low due to the way the vectors are calculated, larger ships will fair better. But it should give you a good idea of how the system works. 
+There is also a blueprint for a [demo shuttle](https://github.com/fixerid/sb-projects/blob/main/NavCas/NavCas_shuttle.fbe) as a functional demo. Keep in mind the accuracy of the shuttle will be pretty low due to the way the vectors are calculated, larger ships will fair better. But it should give you a good idea of how the system works. 
 
 Please also check the repository for the most updated versions. If you copy the yolol chips from this blueprint note that the default values have been customized for a small ship and the pitch is asymmetrical with line 16 on the autopilot yolol script customized to account for that (:pch=-pt **_/5_**).
 
-![](https://github.com/fixerid/sb-projects/blob/d16acabccf31205f84220f953bb24848a9c47460/NavCas/images/NAVCAS-module01.PNG)
+![](https://github.com/fixerid/sb-projects/blob/main/NavCas/images/NAVCAS-module01.PNG)
 
 # Setup
 
-The easiest way would be to import this [blueprint](https://github.com/fixerid/sb-projects/blob/6684da67b69c1a3de4133f455945f0042544665b/NavCas/yolol_nav) then either create a module to add to your own designs or "buy current ship" from the ship designer menu and then pilot your current ship to the ship designer workspace and modify manually.
+The easiest way would be to import this [blueprint](https://github.com/fixerid/sb-projects/blob/main/NavCas/NavCas.fbe) then either create a module to add to your own designs or "buy current ship" from the ship designer menu and then pilot your current ship to the ship designer workspace and modify manually.
 
 ## Navigation Receivers and ISAN modification
 
 The three navigation receivers must be in a single plane from the front to back and then below. The two top receivers must be on the same level respective to the ship. And then 2 back receivers must be vertical respective to the ship. Think an "L" facing downwards. 
 
-![](https://github.com/fixerid/sb-projects/blob/d16acabccf31205f84220f953bb24848a9c47460/NavCas/images/NAVCAS-module02e.PNG)
+![](https://github.com/fixerid/sb-projects/blob/main/NavCas/images/NAVCAS-module02e.PNG)
 
 Set the front receiver, ISAN code, and progress panel as below:
 
-![](https://github.com/fixerid/sb-projects/blob/280d8f49848a7327f988dd99cf7a4b6c18d9f6f6/NavCas/images/NAVCAS-module03.PNG)
-![](https://github.com/fixerid/sb-projects/blob/5a88909cf60a24f7843447e087fb9d0c53df8f01/NavCas/images/NAVCAS-module04.PNG)
+![](https://github.com/fixerid/sb-projects/blob/main/NavCas/images/NAVCAS-module03.PNG)
+![](https://github.com/fixerid/sb-projects/blob/main/NavCas/images/NAVCAS-module04.PNG)
 
 Note: the "c" field is used for autopilot and collision avoidance communication.
 
-[Yolol ISAN code for front receiver](https://github.com/fixerid/sb-projects/blob/79a574500de51b471f23cb1eb5da1fe000aaa5b4/NavCas/yolol_ISAN_front)
+[Yolol ISAN code for front receiver](https://github.com/fixerid/sb-projects/blob/main/NavCas/yolol_ISAN_front)
 
 Back receiver:
 
-![](https://github.com/fixerid/sb-projects/blob/791eb7f499e1a1a13329baaa2e9a659cf4788a21/NavCas/images/NAVCAS-module05.PNG)
-![](https://github.com/fixerid/sb-projects/blob/791eb7f499e1a1a13329baaa2e9a659cf4788a21/NavCas/images/NAVCAS-module06.PNG)
+![](https://github.com/fixerid/sb-projects/blob/main/NavCas/images/NAVCAS-module05.PNG)
+![](https://github.com/fixerid/sb-projects/blob/main/NavCas/images/NAVCAS-module06.PNG)
 
-[Yolol ISAN code for back receiver](https://github.com/fixerid/sb-projects/blob/791eb7f499e1a1a13329baaa2e9a659cf4788a21/NavCas/yolol_ISAN_back)
+[Yolol ISAN code for back receiver](https://github.com/fixerid/sb-projects/blob/main/NavCas/yolol_ISAN_back)
 
 Bottom receiver:
 
-![](https://github.com/fixerid/sb-projects/blob/791eb7f499e1a1a13329baaa2e9a659cf4788a21/NavCas/images/NAVCAS-module07.PNG)
-![](https://github.com/fixerid/sb-projects/blob/791eb7f499e1a1a13329baaa2e9a659cf4788a21/NavCas/images/NAVCAS-module08.PNG)
+![](https://github.com/fixerid/sb-projects/blob/main/NavCas/images/NAVCAS-module07.PNG)
+![](https://github.com/fixerid/sb-projects/blob/main/NavCas/images/NAVCAS-module08.PNG)
 
-[Yolol ISAN code for bottom receiver](https://github.com/fixerid/sb-projects/blob/791eb7f499e1a1a13329baaa2e9a659cf4788a21/NavCas/yolol_ISAN_below)
+[Yolol ISAN code for bottom receiver](https://github.com/fixerid/sb-projects/blob/main/NavCas/yolol_ISAN_below)
 
 ## Autopilot and Collision Avoidance Yolol Scripts
 
-Enter the [autopilot](https://github.com/fixerid/sb-projects/blob/6684da67b69c1a3de4133f455945f0042544665b/NavCas/yolol_nav) and [collision avoidance](https://github.com/fixerid/sb-projects/blob/1d99fe05cd0b5c4e0c98ad765c31bdf27f43a90f/NavCas/yolol_cas) script into their respective yolol chips.
+Enter the [autopilot](https://github.com/fixerid/sb-projects/blob/main/NavCas/yolol_nav) and [collision avoidance](https://github.com/fixerid/sb-projects/blob/main/NavCas/yolol_cas) script into their respective yolol chips.
 
 ## Rangefinders
 
 Setup rangefinders and associated hardpoints as below.
 
-![](https://github.com/fixerid/sb-projects/blob/1c4d6c16cc2d1a723a0c8614ec96862ba2fbd520/NavCas/images/NAVCAS-module10.PNG)
+![](https://github.com/fixerid/sb-projects/blob/main/NavCas/images/NAVCAS-module10.PNG)
 
 ## Button and Panel Setup
 
@@ -75,8 +75,8 @@ Setup rangefinders and associated hardpoints as below.
 * hybrid button "cas" for collision avoidance system
 * hybrid button "cruise" for cruise control (recommended or manually set fwd levercenteringspeed to 0)
 
-![](https://github.com/fixerid/sb-projects/blob/7208cbee40a52bb79e6813b868bfd859bc571bba/NavCas/images/NAVCAS-module09.PNG)
-![](https://github.com/fixerid/sb-projects/blob/0a28d75f215f6c42cee16d1286ff6ce297e7b88e/NavCas/images/NAVCAS-module11.PNG)
+![](https://github.com/fixerid/sb-projects/blob/main/NavCas/images/NAVCAS-module09.PNG)
+![](https://github.com/fixerid/sb-projects/blob/main/NavCas/images/NAVCAS-module11.PNG)
 
 ## Flight Variables
 
