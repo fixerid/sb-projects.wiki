@@ -8,7 +8,7 @@ The Navigation Autopilot with Collision Avoidance System (NavCas) uses [ISAN](ht
 
 Below is a numbered image of the basic setup:
 1. 3 Navigation Receivers including hardpoints
-2. 3 ISAN Mono Yolol Advanced Chip setups with associated progress panels to share respective xyz coordinates
+2. 3 ISAN Mono Yolol Basic or Advanced Chip setups with associated progress panels to share respective xyz coordinates
 3. Autopilot Yolol Advanced Chip setup
 4. Collision Avoidance System Basic or Advanced Chip Setup
 5. Range Finder setup
